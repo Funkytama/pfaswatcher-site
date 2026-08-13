@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFAS Watcher — State PFAS restrictions on consumer products</title>
+<meta name="description" content="Monitoring state PFAS restrictions on consumer products. Which rules apply to your products, and when they take effect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F9;
+  --paper-2:#FFFFFF;
+  --ink:#14181F;
+  --ink-soft:#5B6573;
+  --ink-faint:#8B95A3;
+  --rule:#D8DDE4;
+  --ban:#A0362B;
+  --ban-bg:#F6EBE9;
+  --report:#8A6612;
+  --report-bg:#F7F1E1;
+  --measure:66ch;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;
+  font-size:18px;
+  line-height:1.6;
+  font-weight:400;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+/* ---- masthead ---- */
+.masthead{
+  border-bottom:1px solid var(--rule);
+  background:var(--paper-2);
+  position:sticky;top:0;z-index:10;
+}
+.masthead .wrap{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;
+}
+.mark{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+}
+.mark span{color:var(--ink-faint);}
+.ticker{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:12px;color:var(--ink-soft);letter-spacing:.02em;
+}
+.ticker b{color:var(--ban);font-weight:700;}
+
+/* ---- hero ---- */
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--rule);}
+.eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 26px;
+}
+h1{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(30px,5.2vw,52px);
+  line-height:1.08;
+  letter-spacing:-.021em;
+  margin:0 0 28px;
+  max-width:17ch;
+}
+.lede{font-size:20px;line-height:1.55;max-width:var(--measure);margin:0 0 8px;color:var(--ink);}
+.lede + .lede{margin-top:18px;}
+
+/* ---- the rule excerpt: the signature element ---- */
+.excerpt{
+  margin:44px 0 0;
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--ink);
+  padding:26px 28px 22px;
+  max-width:var(--measure);
+}
+.excerpt .cite{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+  display:block;margin-bottom:16px;text-transform:uppercase;
+}
+.excerpt ol{margin:0;padding-left:1.3em;font-size:16.5px;line-height:1.62;}
+.excerpt li{margin-bottom:7px;}
+.excerpt li:last-child{margin-bottom:0;}
+mark{
+  background:var(--ban-bg);
+  color:var(--ban);
+  font-weight:400;
+  padding:1px 3px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.excerpt-note{
+  font-size:16px;color:var(--ink-soft);max-width:var(--measure);
+  margin:20px 0 0;font-style:italic;
+}
+
+/* ---- section frame ---- */
+section{padding:60px 0;border-bottom:1px solid var(--rule);}
+h2{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:600;font-size:13px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 30px;
+}
+h3{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:600;font-size:19px;letter-spacing:-.008em;margin:0 0 8px;
+}
+p{max-width:var(--measure);}
+
+/* ---- split table ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.col{background:var(--paper-2);padding:24px 22px 26px;}
+.tag{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:700;letter-spacing:.13em;
+  padding:4px 8px;display:inline-block;margin-bottom:14px;
+}
+.tag.ban{background:var(--ban-bg);color:var(--ban);}
+.tag.report{background:var(--report-bg);color:var(--report);}
+.when{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:13px;color:var(--ink);margin:0 0 4px;font-weight:500;
+}
+.days{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;color:var(--ink-faint);margin:0 0 18px;
+}
+.col ul{margin:0 0 18px;padding-left:1.1em;font-size:16.5px;line-height:1.55;}
+.col li{margin-bottom:5px;}
+.col .cite{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;color:var(--ink-faint);letter-spacing:.04em;
+  border-top:1px solid var(--rule);padding-top:12px;display:block;
+}
+
+/* ---- facts list ---- */
+.facts{border-top:1px solid var(--rule);margin-top:0;}
+.fact{
+  display:grid;grid-template-columns:150px 1fr;gap:28px;
+  padding:20px 0;border-bottom:1px solid var(--rule);align-items:start;
+}
+.fact dt{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+  text-transform:uppercase;padding-top:4px;
+}
+.fact dd{margin:0;font-size:17px;line-height:1.55;}
+
+/* ---- coverage ---- */
+.states{
+  display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none;
+}
+.states li{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule);background:var(--paper-2);
+  padding:5px 10px;color:var(--ink-soft);
+}
+
+/* ---- contact ---- */
+.contact{padding:56px 0 40px;border-bottom:none;}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--ink-faint);}
+a:hover{text-decoration-color:var(--ink);}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.email{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:17px;font-weight:500;
+}
+footer{padding:26px 0 60px;}
+.disclaimer{
+  font-size:14px;color:var(--ink-faint);line-height:1.55;max-width:var(--measure);
+  border-top:1px solid var(--rule);padding-top:20px;
+}
+
+@media (max-width:720px){
+  body{font-size:17px;}
+  .hero{padding:48px 0 40px;}
+  section{padding:44px 0;}
+  .split{grid-template-columns:1fr;}
+  .fact{grid-template-columns:1fr;gap:6px;}
+  .fact dt{padding-top:0;}
+  .excerpt{padding:22px 20px 20px;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero>.wrap>*{animation:rise .5s cubic-bezier(.2,.6,.3,1) backwards;}
+  .hero>.wrap>*:nth-child(1){animation-delay:.02s;}
+  .hero>.wrap>*:nth-child(2){animation-delay:.07s;}
+  .hero>.wrap>*:nth-child(3){animation-delay:.12s;}
+  .hero>.wrap>*:nth-child(4){animation-delay:.17s;}
+  .hero>.wrap>*:nth-child(5){animation-delay:.22s;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mark">PFAS<span>watcher</span></div>
+    <div class="ticker" id="ticker"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">State PFAS restrictions on consumer products</p>
+    <h1>The exemption most outdoor brands are counting on does not apply to them.</h1>
+    <p class="lede">Washington bans intentionally added PFAS in apparel on January&nbsp;1,&nbsp;2027 — a year ahead of California and New York. The rule excludes apparel intended for extreme and extended use, and a lot of brands read that as covering their rain gear.</p>
+    <p class="lede">It is a three-part test, and all three parts have to be met.</p>
+
+    <div class="excerpt">
+      <span class="cite">WAC 173-337-025 — definitions</span>
+      <p style="margin:0 0 12px;font-size:16.5px;">“Apparel intended for extreme and extended use” means outdoor apparel that meets all of the following criteria.</p>
+      <ol>
+        <li>Designed to retain water-proofness when immersed in water (or other liquids) or snow.</li>
+        <li>Intended for use in extreme weather including, but not limited to, offshore fishing, offshore sailing, whitewater kayaking, or mountaineering.</li>
+        <li><mark>Not marketed for general consumer use.</mark></li>
+      </ol>
+    </div>
+    <p class="excerpt-note">A shell sold on your own website, in five colorways, with a size chart, is marketed for general consumer use. It fails the third criterion, so the exclusion does not reach it — and the ban does.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>One catalog, two obligations</h2>
+    <p style="margin:0 0 28px;">Nothing is exempt. The categories carved out of the ban are each routed into a reporting subsection instead.</p>
+    <div class="split">
+      <div class="col">
+        <span class="tag ban">BANNED</span>
+        <p class="when">January 1, 2027</p>
+        <p class="days" id="d-ban"></p>
+        <ul>
+          <li>Jackets, pants, gloves, hats, scarves</li>
+          <li>Base layers, socks, swimwear</li>
+          <li>Rain shells marketed to general consumers</li>
+        </ul>
+        <span class="cite">WAC 173-337-110(5)</span>
+      </div>
+      <div class="col">
+        <span class="tag report">REPORTED</span>
+        <p class="when">First notification January 31, 2027</p>
+        <p class="days" id="d-rep"></p>
+        <ul>
+          <li>Footwear — boots, shoes, sandals</li>
+          <li>Packs, luggage, tents, sleeping bags, climbing rope</li>
+          <li>Genuine extreme-use apparel</li>
+        </ul>
+        <span class="cite">WAC 173-337-110(6)(7)(8)</span>
+      </div>
+    </div>
+    <p style="margin:26px 0 0;font-size:16.5px;color:var(--ink-soft);">The reporting obligation took effect January&nbsp;1,&nbsp;2026. It is already accruing on product manufactured since that date.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four things the summaries leave out</h2>
+    <dl class="facts">
+      <div class="fact">
+        <dt>50 ppm</dt>
+        <dd>Total fluorine above 50 ppm creates a presumption that PFAS was intentionally added — but the presumption is rebuttable. A manufacturer may submit a statement to Ecology with credible supporting evidence. <span style="color:var(--ink-faint);">§110</span></dd>
+      </div>
+      <div class="fact">
+        <dt>Sell-through</dt>
+        <dd>Product manufactured before the effective date stays sellable, even if refurbished afterward. The obligation is to document your manufacture dates, not to clear your warehouse. <span style="color:var(--ink-faint);">§055</span></dd>
+      </div>
+      <div class="fact">
+        <dt>Who is covered</dt>
+        <dd>“Manufacturer” includes importers and domestic distributors. A US distributor for an overseas brand carries the obligation directly. <span style="color:var(--ink-faint);">§025</span></dd>
+      </div>
+      <div class="fact">
+        <dt>In or into</dt>
+        <dd>The rule reaches anyone selling in or into Washington, wholesale, online, or retail. No storefront in the state is required. <span style="color:var(--ink-faint);">§015</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What this is</h2>
+    <p>A subscription that tracks state PFAS restrictions on consumer products and tells you which ones reach your products, and when.</p>
+    <p style="margin-top:16px;">You give us your product categories and the states you sell into. You get a scope matrix showing what applies to you today, an alert when a rule or a date changes, and a weekly digest — which, most weeks, says nothing changed for you.</p>
+    <p style="margin-top:16px;">Every line links to the primary source. Where a rule is ambiguous, we say so rather than resolving it for you.</p>
+
+    <h2 style="margin-top:44px;">Currently tracking</h2>
+    <ul class="states">
+      <li>WASHINGTON</li><li>CALIFORNIA</li><li>NEW YORK</li><li>COLORADO</li><li>MAINE</li>
+      <li>MINNESOTA</li><li>CONNECTICUT</li><li>VERMONT</li><li>RHODE ISLAND</li><li>NEW MEXICO</li>
+      <li>TSCA §8(a)(7)</li>
+    </ul>
+    <p style="font-size:16px;color:var(--ink-soft);">Coverage is published, not implied. If a jurisdiction is not on this list, we are not watching it for you.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Get the outdoor apparel scope matrix</h2>
+    <p style="margin-bottom:22px;">Ten states plus the federal reporting rule, mapped by product type, with every citation. No charge, no signup — email and I will send it.</p>
+    <p class="email"><a href="mailto:christophert@pfaswatcher.com?subject=Scope%20matrix%20—%20outdoor%20apparel">christophert@pfaswatcher.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">PFAS Watcher is a monitoring and triage service. It is not legal advice, and it does not certify compliance. Citations are to Washington Administrative Code chapter 173-337 as amended by WSR 25-24-007, filed November 20, 2025, effective December 21, 2025. Confirm against the primary source before acting.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DAY = 86400000;
+  function days(y,m,d){
+    var now = new Date();
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    return Math.round((Date.UTC(y,m-1,d) - t0) / DAY);
+  }
+  function label(n, noun){
+    if (n > 1)  return n + " days";
+    if (n === 1) return "tomorrow";
+    if (n === 0) return "today";
+    return "in effect";
+  }
+  var ban = days(2027,1,1), rep = days(2027,1,31);
+  var next = ban > 0 ? {n:ban, what:"Washington apparel ban"} : {n:rep, what:"Washington notification due"};
+
+  var t = document.getElementById("ticker");
+  if (next.n > 0) t.innerHTML = next.what + " &nbsp;<b>" + next.n + " days</b>";
+  else t.innerHTML = next.what + " &nbsp;<b>in effect</b>";
+
+  document.getElementById("d-ban").textContent = ban > 0 ? label(ban) + " out" : "in effect";
+  document.getElementById("d-rep").textContent = rep > 0 ? label(rep) + " out" : "past due";
+})();
+</script>
+
+</body>
+</html>
